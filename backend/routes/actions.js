@@ -21,6 +21,8 @@ router.post('/', authMiddleware, async (req, res) => {
   const { action_type, icon } = req.body;
   if (!action_type)
     return res.status(400).json({ error: 'Tipo de ação é obrigatório.' });
+  if (typeof action_type !== 'string' || action_type.length > 100)
+    return res.status(400).json({ error: 'Tipo de ação deve ter no máximo 100 caracteres.' });
 
   const userId  = req.user.id;
   const co2     = EcoAction.computeCo2(action_type);
