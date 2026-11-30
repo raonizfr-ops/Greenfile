@@ -1,0 +1,34 @@
+name: Incidente em produção
+description: Registro de incidente e decisão de rollback
+labels: [incidente]
+body:
+  - type: textarea
+    id: defeito
+    attributes:
+      label: Defeito observado
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão afetada (tag)
+    validations:
+      required: true
+  - type: input
+    id: decisao
+    attributes:
+      label: Decisão (rollback para qual tag)
+    validations:
+      required: true
+  - type: input
+    id: aprovador
+    attributes:
+      label: Quem aprovou
+    validations:
+      required: true
+  - type: textarea
+    id: plano
+    attributes:
+      label: Plano para corrigir a main
+    validations:
+      required: true
