@@ -1,0 +1,39 @@
+name: Rollback
+
+# Restaura como versão oficial uma Release já existente, sem alterar o histórico da main.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag da Release que deve voltar a ser a oficial (ex.: v1.0.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  rollback:
+    name: Rollback para ${{ inputs.tag }}
+    runs-on: ubuntu-latest
+    environment: production   # exige aprovação manual em Review deployments → production
+    steps:
+      - name: Checkout da tag informada
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+      - name: Verificar que a Release existe
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release view "${{ inputs.tag }}" --repo "${GITHUB_REPOSITORY}"
+      - name: Deploy da versão (placeholder)
+        run: echo "Reimplantar ${{ inputs.tag }} no target (ainda não definido; ver docs/PLANO_GCS.md, seção 7)."
+      - name: Marcar a Release como Latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release edit "${{ inputs.tag }}" --latest --repo "${GITHUB_REPOSITORY}"
+      - name: Registro no resumo da execução
+        run: |
+          echo "### Rollback executado" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Tag: ${{ inputs.tag }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Acionado por: ${{ github.actor }}" >> "$GITHUB_STEP_SUMMARY"

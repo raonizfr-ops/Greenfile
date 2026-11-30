@@ -1,0 +1,24 @@
+name: Mudança (feature/fix)
+description: Solicitação de mudança com regra de negócio e critério de aceite
+labels: [mudanca]
+body:
+  - type: textarea
+    id: regra
+    attributes:
+      label: Regra ou mudança proposta
+      description: 'Exemplo - recusar action_type com mais de 100 caracteres.'
+    validations:
+      required: true
+  - type: textarea
+    id: aceite
+    attributes:
+      label: Critério de aceite
+    validations:
+      required: true
+  - type: dropdown
+    id: risco
+    attributes:
+      label: Risco
+      options: [Baixo, Médio, Alto (schema, autenticação)]
+    validations:
+      required: true
