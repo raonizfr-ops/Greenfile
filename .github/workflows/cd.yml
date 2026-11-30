@@ -1,0 +1,40 @@
+name: CD
+
+# Baseline/Release: disparada por tag SemVer (ex.: v1.2.0) criada em commit já aprovado na main.
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    name: Testes antes da release
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+
+  release:
+    name: Publicar Release (production)
+    needs: test
+    runs-on: ubuntu-latest
+    environment: production   # exige aprovação manual de raonizfr-ops (Review deployments)
+    steps:
+      - uses: actions/checkout@v4
+      - name: Criar Release com notas geradas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" --generate-notes --latest \
+            --title "${GITHUB_REF_NAME}" --repo "${GITHUB_REPOSITORY}"
+      - name: Deploy (placeholder)
+        run: echo "Sem target de hospedagem definido (ver docs/PLANO_GCS.md, seção 7). Inserir o deploy aqui."
