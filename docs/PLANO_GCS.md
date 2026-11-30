@@ -97,3 +97,10 @@ Após o aceite do convite e os testes, acrescentar data, resultado e referência
 | Versão | Data | Responsável | Alteração |
 |---|---|---|---|
 | 1.0 | 2026-11-16 | `raonizfr-ops` | Criação do plano inicial para o GreenLife e registro do par `vinipoll`. |
+
+### Registro de baselines (Releases)
+
+| Tag | Origem | Aprovação de produção | Rollback |
+|---|---|---|---|
+| v1.0.0 | merge do PR #3 (CD e Rollback) | environment `production` | workflow `Rollback` com a tag anterior |
+| v1.1.0 | merge da Issue de registro de baselines | environment `production` | workflow `Rollback` com a tag anterior |
