@@ -41,6 +41,14 @@ describe('GET /api/actions', () => {
 });
 
 describe('POST /api/actions', () => {
+  it('400 quando action_type excede 100 caracteres', async () => {
+    const res = await request(app)
+      .post('/api/actions')
+      .set('Authorization', `Bearer ${tokenFor()}`)
+      .send({ action_type: 'x'.repeat(101) });
+    expect(res.status).toBe(400);
+  });
+
   it('400 sem action_type', async () => {
     const res = await request(app)
       .post('/api/actions')
